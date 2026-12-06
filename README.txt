@@ -2,15 +2,15 @@
 
 
 
-# 🎙️ Patient Voice Queue System
+# 🏥🎙️ Patient Voice Queue System
 
 
 
-### Real-Time Clinic & Service Queue Management with Automated Voice Announcements
+### Smart Clinic & Hospital Queue Management with Automated Voice Announcements
 
 
 
-A database-driven patient queuing platform built with **PHP (PDO)**, **MySQL**, **JavaScript (Web Speech API)**, and **SweetAlert2** to organize patient flow, call queue numbers aloud, and track service status in real time.
+A real-time, database-driven patient queuing platform built with **PHP (PDO)**, **MySQL**, **JavaScript (Web Speech API)**, and **SweetAlert2** to organize clinic patient flow, announce called queue numbers aloud, and streamline counter operations.
 
 
 
@@ -18,15 +18,21 @@ A database-driven patient queuing platform built with **PHP (PDO)**, **MySQL**, 
 
 
 
-![PHP](https://img.shields.io/badge/PHP-8%2B_PDO-112335?style=for-the-badge&logo=php&logoColor=white)
+![PHP](https://img.shields.io/badge/PHP-8%2B_PDO-0f766e?style=for-the-badge&logo=php&logoColor=white)
 
-![MySQL](https://img.shields.io/badge/MySQL-MariaDB-193653?style=for-the-badge&logo=mysql&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-MariaDB-0284c7?style=for-the-badge&logo=mysql&logoColor=white)
 
-![JavaScript](https://img.shields.io/badge/JavaScript-Web_Speech_API-e67e22?style=for-the-badge&logo=javascript&logoColor=white)
+![Web Speech API](https://img.shields.io/badge/Voice-Web_Speech_API-f97316?style=for-the-badge&logo=googlechrome&logoColor=white)
 
-![SweetAlert2](https://img.shields.io/badge/UI-SweetAlert2-4285F4?style=for-the-badge)
+![JavaScript](https://img.shields.io/badge/JavaScript-AJAX-eab308?style=for-the-badge&logo=javascript&logoColor=black)
 
-![Status](https://img.shields.io/badge/Status-Active-2ecc71?style=for-the-badge)
+
+
+![SweetAlert2](https://img.shields.io/badge/Alerts-SweetAlert2-6366f1?style=for-the-badge)
+
+![XAMPP](https://img.shields.io/badge/Server-XAMPP-fb7a24?style=for-the-badge&logo=xampp&logoColor=white)
+
+![Status](https://img.shields.io/badge/Status-Active_2026-10b981?style=for-the-badge)
 
 
 
@@ -38,11 +44,57 @@ A database-driven patient queuing platform built with **PHP (PDO)**, **MySQL**, 
 
 
 
-## 📖 Overview
+## 📖 About the System
 
 
 
-The **Patient Voice Queue System** streamlines patient waiting lines by replacing manual number calling with an automated, real-time queue monitor and browser-based voice announcements. Staff can issue queue tickets, call or recall patients, and update service statuses while waiting patients view and hear live updates clearly.
+Crowded waiting areas and manual shouting of patient names often cause confusion, missed turns, and clinic bottlenecks. The **Patient Voice Queue System** transforms clinic and service counter operations into an organized, accessible digital experience.
+
+
+
+The platform connects **Reception / Kiosk Ticket Issuance**, **Service Counter Staff Controls**, and a **Live Waiting Room Voice Monitor** into one unified database-driven system—automatically speaking called queue numbers and assigned rooms/windows clearly using the browser's built-in **Web Speech API**.
+
+
+
+---
+
+
+
+## 🎯 Core Objectives
+
+
+
+- 🎟️ **Eliminate Manual Line Confusion** with sequential, categorized queue ticket numbering
+
+- 🔊 **Automate Audio Calling** via browser-native text-to-speech (`window.speechSynthesis`)—no extra PA hardware required
+
+- 📺 **Provide Real-Time Visibility** on waiting room screens for currently serving and upcoming numbers
+
+- ⚡ **Accelerate Counter Workflow** with one-click *Call Next*, *Recall*, *Complete*, and *Skip* actions
+
+- 🗄️ **Maintain Reliable Queue Records** using secure **PHP PDO** prepared statements and **MySQL**
+
+
+
+---
+
+
+
+## 👥 System Portals & Roles
+
+
+
+| Portal / Role | Primary Responsibilities |
+
+| :--- | :--- |
+
+| 🧾 **Reception / Ticket Kiosk** | Generates sequential patient queue tickets by service type or department and assigns waiting numbers. |
+
+| 🩺 **Counter / Clinic Staff** | Calls the next waiting patient, triggers voice recalls, marks consultations completed, or skips no-shows. |
+
+| 📺 **Live Waiting Room Monitor** | Displays currently serving numbers, counter/room assignments, and announces calls aloud automatically. |
+
+| 🛡️ **System Administrator** | Manages counters/services, user accounts, voice announcement settings, and daily queue logs. |
 
 
 
@@ -54,15 +106,63 @@ The **Patient Voice Queue System** streamlines patient waiting lines by replacin
 
 
 
-* **🎟️ Sequential Queue Ticket Generation:** Generates unique queue numbers categorized by service, department, or consultation counter.
+### 🔊 Automated Voice Announcement Engine
 
-* **🔊 Automated Browser Voice Announcements:** Uses the built-in **Web Speech API** (`window.speechSynthesis`) to speak called queue numbers and counter/room assignments aloud with zero external audio hardware required.
+- Uses the HTML5 **Web Speech API (`speechSynthesis`)** to announce ticket numbers and destinations (e.g., *"Now serving patient number A-012, please proceed to Counter 2"*).
 
-* **📺 Real-Time Queue Monitor:** Displays the currently serving ticket, active counter/window, and waiting queue list dynamically.
+- Supports **Voice Recall** when a patient does not immediately respond, re-triggering both visual highlight and audio speech without losing queue order.
 
-* **⚡ Interactive Staff Controls:** Call next, recall, complete, or skip queue tickets with responsive **SweetAlert2** alerts and seamless updates.
 
-* **🗄️ Secure Database Persistence:** Built on **PHP PDO** prepared statements with **MySQL / MariaDB** to reliably store daily queue transactions and service logs.
+
+### 📺 Live Waiting Area Display Board
+
+
+
+```text
+
+┌───────────────────────────────────────────────────────────┐
+
+│  🏥 CLINIC QUEUE MONITOR                     🕒 LIVE      │
+
+├─────────────────────────────┬─────────────────────────────┤
+
+│       NOW SERVING           │       WAITING QUEUE         │
+
+│                             │                             │
+
+│      🔊  A - 012            │     • A - 013  (Waiting)    │
+
+│      ➡️  Counter 2          │     • A - 014  (Waiting)    │
+
+│                             │     • B - 005  (Waiting)    │
+
+└─────────────────────────────┴─────────────────────────────┘
+
+```
+
+
+
+### ⚡ Interactive Staff Queue Controls
+
+- **Call Next:** Automatically pulls the next `Waiting` patient in line and switches status to `Serving`.
+
+- **Recall Patient:** Re-announces the active ticket number on the monitor and voice engine.
+
+- **Complete Service:** Marks the visit as `Completed` and logs service timestamps.
+
+- **Skip / No-Show:** Flags unresponsive tickets as `Skipped` so counter flow never stalls.
+
+- **SweetAlert2 Feedback:** Clean, non-intrusive confirmation modals and status notifications for every action.
+
+
+
+### 🔐 Security & Data Integrity
+
+- **PHP PDO Prepared Statements** to prevent SQL injection across all queue queries.
+
+- **Session-Based Staff Authentication** separating public monitor views from protected staff/admin controls.
+
+- **Structured Queue Logging** preserving daily ticket statuses (`Waiting`, `Serving`, `Completed`, `Skipped`).
 
 
 
@@ -70,27 +170,67 @@ The **Patient Voice Queue System** streamlines patient waiting lines by replacin
 
 
 
-## 🔄 Queue Workflow
+## 🔄 Complete Queue & Voice Lifecycle
 
 
 
 ```mermaid
 
-flowchart LR
+flowchart TD
 
-    A[Generate Queue Ticket] --> B[Waiting Queue]
+    A[Patient Arrives at Clinic] --> B[Generate Queue Ticket]
 
-    B --> C[Staff Calls Next Number]
+    B --> C[Status: Waiting]
 
-    C --> D[Display Updates & Voice Announces]
+    C --> D[Staff Clicks Call Next]
 
-    D --> E{Service Outcome}
+    D --> E[Status: Serving]
 
-    E -->|Completed| F[Marked Served]
+    E --> F[Live Monitor Updates]
 
-    E -->|No Show| G[Recall or Skip Ticket]
+    F --> G[Web Speech API Announces Number & Counter]
+
+    G --> H{Patient Responds?}
+
+    H -->|No| I[Staff Clicks Recall or Skip]
+
+    I -->|Recall| G
+
+    I -->|Skip| J[Status: Skipped]
+
+    H -->|Yes| K[Consultation / Service Conducted]
+
+    K --> L[Staff Clicks Complete]
+
+    L --> M[Status: Completed & Logged]
 
 ```
+
+
+
+---
+
+
+
+## 🗄️ Database Architecture
+
+
+
+Powered by **MySQL / MariaDB** with relational tables accessed via **PHP PDO**:
+
+
+
+| Table / Module | Purpose |
+
+| :--- | :--- |
+
+| `users` | Stores staff and administrator login credentials and roles |
+
+| `queues` / `tickets` | Tracks ticket numbers, patient details, timestamps, and live statuses |
+
+| `counters` / `services` | Defines clinic windows, consultation rooms, or service categories |
+
+| `queue_logs` | Records call history, recalls, and completed service metrics |
 
 
 
@@ -102,21 +242,31 @@ flowchart LR
 
 
 
-| Layer | Technology |
+<div align="center">
+
+
+
+| Technology | Role in System |
 
 | :--- | :--- |
 
-| **Backend** | PHP 8+ (PDO) |
+| 🐘 **PHP 8+ (PDO)** | Server-side queue logic, ticket generation, and secure database operations |
 
-| **Database** | MySQL / MariaDB |
+| 🐬 **MySQL / MariaDB** | Persistent storage for tickets, counters, users, and queue logs |
 
-| **Frontend** | HTML5, CSS3, JavaScript |
+| 🎙️ **Web Speech API** | Browser-native text-to-speech voice announcements (`speechSynthesis`) |
 
-| **Voice Engine** | Browser Web Speech API (`speechSynthesis`) |
+| ⚡ **JavaScript & AJAX** | Real-time monitor polling and dynamic counter button actions |
 
-| **Alerts & Modals** | SweetAlert2 |
+| 🎨 **HTML5 & CSS3** | High-contrast, readable waiting room board and staff dashboard UI |
 
-| **Local Server** | XAMPP (Apache & MySQL) |
+| 🔔 **SweetAlert2** | Interactive staff confirmations, alerts, and status prompts |
+
+| 🖥️ **XAMPP** | Local Apache & MySQL runtime environment |
+
+
+
+</div>
 
 
 
@@ -124,7 +274,7 @@ flowchart LR
 
 
 
-## 🚀 Setup Instructions (Local XAMPP)
+## 🚀 Getting Started (Local XAMPP Setup)
 
 
 
@@ -136,21 +286,33 @@ flowchart LR
 
    ```
 
-2. **Move to XAMPP Root**
+2. **Place in XAMPP Server Root**
 
-   Place the project folder inside `C:\xampp\htdocs\` and start **Apache** and **MySQL** in the XAMPP Control Panel.
+   Move the project folder into:
 
-3. **Import the Database**
+   ```text
 
-   Open `http://localhost/phpmyadmin`, create the project database, and import the `.sql` schema file included in the repository.
+   C:\xampp\htdocs\Patient-Voice-Queue-System\
 
-4. **Configure Database Connection**
+   ```
 
-   Update your MySQL host, database name, username, and password inside your PDO database configuration file.
+3. **Start Local Services**
 
-5. **Launch the Application**
+   Open the **XAMPP Control Panel** and start **Apache** and **MySQL**.
 
-   Open `http://localhost/Patient-Voice-Queue-System/` in **Google Chrome** or **Microsoft Edge** (recommended for reliable Web Speech API voice output).
+4. **Import the Database**
+
+   - Open `http://localhost/phpmyadmin` in your browser.
+
+   - Create the project database and import the `.sql` file from the repository.
+
+5. **Configure PDO Connection**
+
+   Update your database host, database name, username, and password in your database connection file (`config` / `db` PHP file).
+
+6. **Launch & Enable Audio**
+
+   Open `http://localhost/Patient-Voice-Queue-System/` in **Google Chrome** or **Microsoft Edge** (click anywhere on the monitor page once so the browser allows automated Web Speech API audio playback).
 
 
 
@@ -168,11 +330,21 @@ flowchart LR
 
 
 
-![Made with PHP](https://img.shields.io/badge/Made%20with-PHP_%26_MySQL-112335?style=flat-square)
+<br>
 
-![Voice Queue](https://img.shields.io/badge/Feature-Web_Speech_API-e67e22?style=flat-square)
 
-![Year](https://img.shields.io/badge/Year-2026-193653?style=flat-square)
+
+![Made with PHP](https://img.shields.io/badge/Made%20with-PHP_PDO_%26_MySQL-0f766e?style=flat-square)
+
+![Feature](https://img.shields.io/badge/Voice-Web_Speech_API-f97316?style=flat-square)
+
+![Year](https://img.shields.io/badge/Year-2026-0284c7?style=flat-square)
+
+
+
+### 🏥🎙️ Patient Voice Queue System
+
+**Organizing Queues • Automating Voice Calls • Improving Patient Experience**
 
 
 
