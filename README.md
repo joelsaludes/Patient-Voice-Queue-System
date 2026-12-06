@@ -1,18 +1,18 @@
 <div align="center">
 
-# 🎙️ Havilah Patient Voice Queue System
+# 🎙️ Patient Voice Queue System
 
 ### 🏥 Real-Time Patient Queue & Voice Announcement Platform
 
-A database-driven web queuing system built for **Havilah Polymedic** in Sogod, Southern Leyte to manage daily queue slots, assign offices/departments, announce called queue numbers aloud via browser voice synthesis, track patient records, and safeguard data with SQL backups.
+A database-driven web queuing application built with **PHP**, **MySQL**, **JavaScript**, and **HTML5/CSS3** to organize queue slots, assign offices to visit, announce called numbers aloud via browser voice synthesis, track patient and YAKAP counts, generate reports, and safeguard data with SQL backups[cite: 17, 18, 20].
 
 <br>
 
 ![PHP](https://img.shields.io/badge/PHP-PDO_&_Prepared-112335?style=for-the-badge&logo=php&logoColor=white)
-![MySQL](https://img.shields.io/badge/MySQL-havila__queue-193653?style=for-the-badge&logo=mysql&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-Database-193653?style=for-the-badge&logo=mysql&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-Voice_&_AJAX-e67e22?style=for-the-badge&logo=javascript&logoColor=white)
 ![Security](https://img.shields.io/badge/Auth-CSRF_&_BCrypt-2ecc71?style=for-the-badge)
-![XAMPP](https://img.shields.io/badge/Server-XAMPP_Local-4285F4?style=for-the-badge&logo=xampp&logoColor=white)
+![XAMPP](https://img.shields.io/badge/Server-XAMPP_&_Web-4285F4?style=for-the-badge&logo=xampp&logoColor=white)
 
 </div>
 
@@ -20,26 +20,30 @@ A database-driven web queuing system built for **Havilah Polymedic** in Sogod, S
 
 ## 📖 Overview
 
-Manual patient line management can cause confusion, missed turns, and unorganized daily logs. **Havilah Patient Voice Queue System** centralizes queue slot control, office assignments, spoken announcements, patient visit records, reporting, and database backup/recovery into a clean web interface.
+Manual patient queuing can slow down front-desk flow, cause missed turns, and leave daily logs scattered. **Patient Voice Queue System** brings live slot tracking, office routing, spoken announcements, patient records, reporting, and SQL backup/recovery into one organized interface[cite: 17, 18, 20].
 
-| Role | Core Capabilities |
+| Portal / Role | Core Capabilities |
 | :--- | :--- |
-| 🛡️ **Super Admin / Staff** | Manage queue slots & active visits, register/update/move/finish patients, assign offices, trigger voice announcements, view records & reports, manage users, and run SQL backups/recovery. |
-| 👤 **Authenticated User** | Sign in securely, monitor queue status & assigned offices, review visit records/reports, and update profile settings. |
+| 🛡️ **Super Admin / Staff** | Manage queue slots and active visits, register/update/move/finish patients, assign offices to visit, trigger voice announcements, view records and reports, manage staff users, and run backups/recovery[cite: 18, 20]. |
+| 👤 **Authenticated User** | Sign in securely, monitor live queue status and assigned offices, review visit records and reports, and manage account profile details[cite: 18, 20]. |
 
 ---
 
 ## ✨ Key Features
 
-### 🎙️ Queue & Voice Announcement Engine (`api.php` • `offices.php`)
-* **Queue Slot & Visit Control:** Configures `queue_slots`, tracks `today` and `active` visits in `patient_visits`, and supports adding, updating, moving slots, and finishing active visits.
-* **Multi-Office Assignment (`visit_offices`):** Assigns one or more active offices (`offices`) to a patient visit with office name snapshots and custom `announcement_script` text.
-* **Browser Voice Announcements:** Uses JavaScript and browser speech synthesis (`Web Speech API`) to speak queue numbers, patient/visit details, and office assignments clearly.
+### 📊 Live Dashboard & Queue Slots (`dashboard.php` • `api.php`)
+* **Daily Counters:** Tracks `Patients today`, `YAKAP patients today`, and configurable `Number of queue slots` with direct links to today's transactions, YAKAP views, and slot adjustments[cite: 18, 20].
+* **Interactive Slot Grid:** Displays available and occupied queue slots with quick search across active patients (`Search active patient`) and one-click slot registration[cite: 18, 20].
+* **Visit Lifecycle Controls:** Supports adding visits, updating patient details, moving slots, assigning offices, and completing visits while freeing queue slots.
 
-### 👥 Patient, Records, Reporting & User Management
-* **Patient & Visit Tracking (`patients.php` • `records.php` • `reports.php`):** Logs patient details (including `is_yakap` and `philhealth_number` fields), tracks active vs. completed visits, and compiles operational reports.
-* **Account Security & Audit Trail (`config/auth.php` • `users.php` • `activity_log.php`):** Enforces CSRF tokens (`check_csrf()`), `password_verify()` / `password_hash()`, failed-login rate limiting (`login_block_until`), first-run setup protection, and `audit()` action logging.
-* **Database Backup & Recovery (`backup_api.php` • `backup_recovery.php`):** Provides SQL backup creation and recovery workflows alongside `database/havila_queue.sql`.
+### 🔊 Voice Announcements & Offices (`offices.php` • `api.php`)
+* **Offices to Visit:** Configures active offices and custom `announcement_script` messages mapped to `visit_offices` assignments[cite: 18, 20].
+* **Browser Voice Output:** Uses browser speech synthesis and JavaScript controls to announce queue numbers and destination offices clearly[cite: 17, 18, 20].
+
+### 📋 Records, Reports, Security & Backups
+* **Patients & Reports (`patients.php` • `records.php` • `reports.php`):** Tracks patient queue entries, PhilHealth and YAKAP flags, completed visit history, and summary reports[cite: 18, 20].
+* **Access Control & Activity Log (`config/auth.php` • `users.php` • `activity_log.php`):** Enforces CSRF protection, `password_hash()` / `password_verify()`, login rate limiting, staff user management, and audit logging[cite: 18, 20].
+* **Backup & Recovery (`backup_api.php` • `backup_recovery.php`):** Supports SQL database backups and recovery workflows alongside `database/havila_queue.sql`[cite: 17, 18, 20].
 
 ---
 
@@ -47,8 +51,8 @@ Manual patient line management can cause confusion, missed turns, and unorganize
 
 ```mermaid
 flowchart LR
-    A[Staff / User Login] --> B[Check Queue Slots & Active Visits]
-    B --> C[Register Patient & Assign Offices]
-    C --> D[Trigger Voice Announcement]
-    D --> E[Move Slot / Update / Finish Visit]
-    E --> F[Log Audit, Records & SQL Backups]
+    A[User / Staff Login] --> B[View Dashboard & Queue Slots]
+    B --> C[Register Patient in Available Slot]
+    C --> D[Assign Offices to Visit]
+    D --> E[Announce via Voice & Process Visit]
+    E --> F[Complete Visit, Log Activity & Backup SQL]
